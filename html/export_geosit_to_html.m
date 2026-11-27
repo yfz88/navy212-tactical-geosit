@@ -11,7 +11,8 @@ function export_geosit_to_html(results_or_ens, output_html, open_browser, defaul
 %   export_geosit_to_html(ens, '', false)
 
     script_dir = fileparts(mfilename('fullpath'));
-    mvp_dir    = fileparts(script_dir);
+    repo_root  = fileparts(script_dir);
+    pipe_dir   = fullfile(repo_root, 'pipeline');
 
     if nargin < 1
         results_or_ens = [];
@@ -23,7 +24,7 @@ function export_geosit_to_html(results_or_ens, output_html, open_browser, defaul
         default_case_index = 0;
     end
     if ~exist('compute_ensemble_stats', 'file')
-        addpath(mvp_dir);
+        addpath(pipe_dir);
     end
 
     is_multi = iscell(results_or_ens);
@@ -35,13 +36,13 @@ function export_geosit_to_html(results_or_ens, output_html, open_browser, defaul
         ens_list = cell(1, n_cases);
         payloads = cell(1, n_cases);
         for ci = 1:n_cases
-            ens_list{ci} = compute_ensemble_stats(results_or_ens{ci}, script_dir);
+            ens_list{ci} = compute_ensemble_stats(results_or_ens{ci});
             payloads{ci} = build_scenario_payload(ens_list{ci});
         end
         ref_ens        = ens_list{1};
         version_suffix = '';
     else
-        ens            = compute_ensemble_stats(results_or_ens, script_dir);
+        ens            = compute_ensemble_stats(results_or_ens);
         sim_data       = build_scenario_payload(ens);
         ref_ens        = ens;
         version_suffix = ens.version_suffix;

@@ -1,24 +1,16 @@
-function ens = compute_ensemble_stats(results_arg, caller_dir)
-    % COMPUTE_ENSEMBLE_STATS
-    % Single source of truth for Monte Carlo ensemble extraction and empirical
-    % IQR/boxplot color-scale calibration across all modeled target depths.
-    %
-    % Reads Bellhop .shd.mat files (with fallback to cached presets), cleans
-    % r ~ 0 singularities once, computes per-depth spread CDFs, derives
-    % adaptive all-depth boxplot thresholds (Q1, Q3, Tukey whisker, p99 cap),
-    % and returns a structured bundle consumed by plotting and HTML exporters.
+function ens = compute_ensemble_stats(results_arg)
+    % COMPUTE_ENSEMBLE_STATS  Shared loader and all-depth empirical IQR calibrator.
+    %   Loads Bellhop .shd.mat files, clamps r ~ 0 singularities, and computes
+    %   Q1, Q3, Tukey whisker, and p99 color thresholds for plots and HTML export.
 
     if nargin < 1
         results_arg = [];
     end
 
-    mvp_dir   = fileparts(mfilename('fullpath'));
-    repo_root = fileparts(mvp_dir);
-    if nargin < 2 || isempty(caller_dir)
-        caller_dir = mvp_dir;
-    end
+    pipe_dir  = fileparts(mfilename('fullpath'));
+    repo_root = fileparts(pipe_dir);
     if ~exist('load_mc_results', 'file')
-        addpath(mvp_dir);
+        addpath(pipe_dir);
     end
 
     % Pass-through if caller already computed the ensemble bundle
@@ -27,7 +19,7 @@ function ens = compute_ensemble_stats(results_arg, caller_dir)
         return;
     end
 
-    [results_file, data, out_folder, version_suffix, shd_pattern] = load_mc_results(results_arg, caller_dir);
+    [results_file, data, out_folder, version_suffix, shd_pattern] = load_mc_results(results_arg);
 
     r_km       = data.r_km(:)';
     depth2plot = data.depth2plot;
@@ -92,28 +84,10 @@ function ens = compute_ensemble_stats(results_arg, caller_dir)
             [~, preset_idx(b)] = min(abs(z_avail - preset_nominal_m(b)));
         end
     else
-        avail_depths = [];
-        avail_blocks = {};
-        if isfield(data, 'TL_depths') && isstruct(data.TL_depths)
-            for d = preset_nominal_m
-                f_name = sprintf('d%d', d);
-                if isfield(data.TL_depths, f_name)
-                    avail_depths(end+1) = d; %#ok<AGROW>
-                    avail_blocks{end+1} = data.TL_depths.(f_name); %#ok<AGROW>
-                end
-            end
-        end
-        if isempty(avail_depths)
-            avail_depths = depth2plot;
-            avail_blocks = {data.TL_all};
-        end
-        z_avail  = avail_depths;
-        n_depths = length(z_avail);
-        TL_cube  = zeros(N_mc, n_depths, Nr);
-        for bi = 1:n_depths
-            TL_cube(1:size(avail_blocks{bi}, 1), bi, :) = avail_blocks{bi};
-        end
-        preset_idx = 1:n_depths;
+        z_avail    = depth2plot;
+        n_depths   = 1;
+        TL_cube    = reshape(data.TL_all, [size(data.TL_all, 1), 1, Nr]);
+        preset_idx = 1;
     end
 
     % Clean r ~ 0 infinities once per depth realization & compute spreads
@@ -204,7 +178,6 @@ function ens = compute_ensemble_stats(results_arg, caller_dir)
     ens.data            = data;
     ens.out_folder      = out_folder;
     ens.repo_root       = repo_root;
-    ens.mvp_dir         = mvp_dir;
     ens.version_suffix  = version_suffix;
     ens.shd_pattern     = shd_pattern;
     ens.has_shd         = has_shd;
@@ -244,8 +217,6 @@ function s = compute_spread_stats(sp_in, label_str, th_flat, th_yel)
     s.median       = median(sp_sort);
     s.q3           = sp_sort(min(n_pts, round(0.7500 * n_pts)));
     s.iqr          = s.q3 - s.q1;
-    s.p33          = sp_sort(max(1, round(0.3333 * n_pts)));
-    s.p67          = sp_sort(min(n_pts, round(0.6667 * n_pts)));
     s.p90          = sp_sort(min(n_pts, round(0.9000 * n_pts)));
     s.p95          = sp_sort(min(n_pts, round(0.9500 * n_pts)));
     s.p99          = sp_sort(min(n_pts, round(0.9900 * n_pts)));

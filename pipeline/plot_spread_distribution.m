@@ -1,13 +1,5 @@
 function plot_spread_distribution(results_or_ens, close_fig)
-    % PLOT_SPREAD_DISTRIBUTION
-    % Analyzes empirical Transmission Loss spread (Max - Min in dB) across all
-    % modeled target depths (and 5 quick-compare preset depths) using the shared
-    % adaptive IQR/boxplot calibration from compute_ensemble_stats.
-    %
-    % Displays:
-    %   1. Horizontal IQR Boxplot (Q1, Median, Q3, 1.5*IQR Whiskers, Outliers)
-    %   2. Empirical Histogram colored 1:1 with the GeoSit IQR gradient
-    %   3. Multi-Depth CDF Cloud across all target depths + 5 preset curves
+    % PLOT_SPREAD_DISTRIBUTION  Plots interactive 3-panel IQR uncertainty diagnostic and exports PNG.
 
     if nargin < 1
         results_or_ens = [];
@@ -21,7 +13,7 @@ function plot_spread_distribution(results_or_ens, close_fig)
         addpath(script_dir);
     end
 
-    ens = compute_ensemble_stats(results_or_ens, script_dir);
+    ens = compute_ensemble_stats(results_or_ens);
 
     depth_stats    = ens.depth_stats;
     all_cdfs_x     = ens.all_cdfs_x;
@@ -35,9 +27,7 @@ function plot_spread_distribution(results_or_ens, close_fig)
     version_suffix = ens.version_suffix;
     cs             = ens.color_scale;
 
-    % -------------------------------------------------------------
-    % 1. Adaptive IQR Color Palette & Dynamic Axis Bounds
-    % -------------------------------------------------------------
+    %% 1. Adaptive IQR palette & axis bounds
     c_bg_dark = [0.04, 0.05, 0.07];
     c_ax_bg   = [0.08, 0.08, 0.08];
     c_grid    = [0.28, 0.28, 0.28];
@@ -54,9 +44,7 @@ function plot_spread_distribution(results_or_ens, close_fig)
     max_spread = cs.max_spread;
     x_lim_max  = max(20, ceil(max_spread / 2) * 2 + 2);
 
-    % -------------------------------------------------------------
-    % 2. Build 3-Panel Diagnostic Figure (Boxplot + Histogram + CDF)
-    % -------------------------------------------------------------
+    %% 2. 3-panel diagnostic figure (Boxplot + Histogram + CDF)
     screen_sz = get(0, 'ScreenSize');
     fig_w = min(1060, screen_sz(3) - 60);
     fig_h = min(800, screen_sz(4) - 60);
@@ -171,9 +159,7 @@ function plot_spread_distribution(results_or_ens, close_fig)
            'EdgeColor', [0.28, 0.32, 0.38], 'Location', 'southeast', ...
            'FontSize', 7.6, 'FontName', 'Consolas');
 
-    % -------------------------------------------------------------
-    % 3. Dynamic Key Switcher (Updates Boxplot + Histogram + CDF)
-    % -------------------------------------------------------------
+    %% 3. Interactive depth switcher (updates Boxplot + Histogram)
     active_key = 'all';
 
     function set_active_key(k_in)
@@ -334,7 +320,7 @@ function plot_spread_distribution(results_or_ens, close_fig)
 
     set_active_key('all');
 
-    % Export updated PNG cleanly & mirror across canonical output folders
+    % Export PNG into active Case folder
     if exist(out_folder, 'dir') ~= 7
         mkdir(out_folder);
     end

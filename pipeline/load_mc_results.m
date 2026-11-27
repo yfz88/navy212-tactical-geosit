@@ -1,13 +1,10 @@
-function [results_file, data, out_folder, version_suffix, shd_pattern] = load_mc_results(results_arg, caller_dir)
+function [results_file, data, out_folder, version_suffix, shd_pattern] = load_mc_results(results_arg)
 % LOAD_MC_RESULTS
 % Resolves a Monte Carlo results path or test identifier (e.g. 'Test3', 3, 1,
 % or 'Outputs/Case_3/MonteCarlo_Results_3.mat') and loads version metadata.
 
-    mvp_dir   = fileparts(mfilename('fullpath'));
-    repo_root = fileparts(mvp_dir);
-    if nargin < 2 || isempty(caller_dir)
-        caller_dir = mvp_dir; %#ok<NASGU>
-    end
+    pipe_dir  = fileparts(mfilename('fullpath'));
+    repo_root = fileparts(pipe_dir);
 
     out_root = fullfile(repo_root, 'Outputs');
     if exist(out_root, 'dir') ~= 7 && exist(fullfile(pwd, 'Outputs'), 'dir') == 7
@@ -53,8 +50,8 @@ function [results_file, data, out_folder, version_suffix, shd_pattern] = load_mc
             results_file = arg_str;
         elseif exist(fullfile(repo_root, arg_str), 'file') == 2
             results_file = fullfile(repo_root, arg_str);
-        elseif exist(fullfile(mvp_dir, arg_str), 'file') == 2
-            results_file = fullfile(mvp_dir, arg_str);
+        elseif exist(fullfile(pipe_dir, arg_str), 'file') == 2
+            results_file = fullfile(pipe_dir, arg_str);
         else
             tok = regexp(lower(arg_str), '^(?:test\s*|case[_ ]*|_|)?(\d+)(?:_all|_raw|_unopt)?$', 'tokens', 'once');
             if ~isempty(tok)

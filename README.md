@@ -4,36 +4,51 @@ A MATLAB + HTML5 underwater acoustics pipeline built on the **Bellhop Gaussian B
 
 ---
 
-## Architecture & 3-Stage Workflow
+## How the Pipeline Works
 
-Physics simulation is decoupled from statistical post-processing and visualization behind one entry point, [`MVP/run_workflow.m`](MVP/run_workflow.m), so changing plot or color settings never forces a multi-minute Bellhop rerun.
+The project separates **ocean physics simulation** from **statistics and plotting**, all run through [`run_workflow.m`](run_workflow.m). This lets you update charts, colors, or the web console in seconds without re-running Bellhop.
 
 ```mermaid
-flowchart TD
-    A["Baseline Profile (Inputs/Test1.*, Test3.*)"] --> B["Stage 1: run_monte_carlo.m (Pure Simulation)"]
-    subgraph MC ["Monte Carlo Loop (N = 20 runs, 1500 beams)"]
-        C["Mode-1 Thermocline Heave + Bulk Offset"] --> D["Dynamic .env Assembly ('PFMF' PCHIP)"]
-        D --> E["bellhopM2 Ray Trace -> Outputs/Case_N/Test_MC_i*.shd.mat"]
-    end
-    B --> MC
-    MC --> F["Outputs/Case_N/MonteCarlo_Results*.mat"]
-    F --> G["Stage 2: compute_ensemble_stats.m (Shared Loader & IQR Calibration)"]
-    G --> H["Stage 3a: plot_spread_distribution.m -> Outputs/Case_N/TL_Spread_Distribution*.png"]
-    G --> I["Stage 3b: export_geosit_to_html.m -> Case HTML + Unified MVP/html/GeoSit_Tactical_Console.html"]
-    F --> J["Optional: plot_SE_and_FOM.m -> Outputs/Case_N/ 2D TL Field & Curves"]
+flowchart LR
+    A["1. Inputs<br/>Ocean profile & bathymetry"] --> B["2. Monte Carlo Simulation<br/>20 perturbed Bellhop runs"]
+    B --> C["3. Saved Results<br/>.mat files in Outputs/"]
+    C --> D["4. Uncertainty Stats<br/>Adaptive IQR thresholds"]
+    D --> E["5a. Diagnostic Plots<br/>Spread boxplot & histogram"]
+    D --> F["5b. Interactive Console<br/>Standalone HTML5 radar UI"]
+    C -. "Optional" .-> G["2D Field & FOM Curves"]
 ```
 
-### Repository Structure
-* [`MVP/run_workflow.m`](MVP/run_workflow.m): Top-level pipeline runner (`display`, `all_displays`, and `full` modes) supporting single or paired sensor-depth cases.
-* [`MVP/monte_carlo/run_monte_carlo.m`](MVP/monte_carlo/run_monte_carlo.m): Stage 1 Monte Carlo Bellhop driver (simulation only; writes `.mat` and `.shd.mat` outputs into `Outputs/Case_<N>/`).
-* [`MVP/compute_ensemble_stats.m`](MVP/compute_ensemble_stats.m): Stage 2 single source of truth that loads all target depths once, cleans near-source `r ~ 0` singularities, computes spread CDFs, and derives adaptive IQR/boxplot color thresholds (`Q1`, `Q3`, Tukey upper whisker, `p99` cap).
-* [`MVP/plot_spread_distribution.m`](MVP/plot_spread_distribution.m): Stage 3a 3-panel uncertainty diagnostic (IQR Boxplot + GeoSit-gradient Histogram + Multi-Depth CDF Cloud).
-* [`MVP/html/export_geosit_to_html.m`](MVP/html/export_geosit_to_html.m) & [`MVP/html/template_geosit_console.html`](MVP/html/template_geosit_console.html): Stage 3b standalone zero-dependency HTML5 Tactical Radar PPI Console builder and template (single-case HTML in each `Outputs/Case_<N>/` folder; unified multi-case showcase in `MVP/html/GeoSit_Tactical_Console.html`).
-* [`MVP/monte_carlo/plot_SE_and_FOM.m`](MVP/monte_carlo/plot_SE_and_FOM.m): 2D depth-range Transmission Loss field and 1D FOM curve PNG exporter.
-* [`MVP/load_mc_results.m`](MVP/load_mc_results.m): Resolves dataset paths, test names (`Test1`, `Test3`), or case numbers across `Outputs/Case_*/`.
-* [`Inputs/`](Inputs): Single canonical Bellhop baseline profiles (`Test1.*`, `Test2.*`, `Test3.*`).
-* [`Outputs/Case_1/`](Outputs/Case_1) & [`Outputs/Case_3/`](Outputs/Case_3): Non-duplicated case-separated `.mat` ensembles, diagnostic PNGs, and standalone case HTML consoles.
-* [`Other/`](Other): Unused Bellhop starter scripts, benchmark slides, and [`Other/legacy/`](Other/legacy) retired MATLAB GeoSit GUIs and legacy outputs.
+---
+
+## Key Files & Folders
+
+### Main Entry Point
+* [`run_workflow.m`](run_workflow.m) — Runs the full pipeline or regenerates plots and the HTML console from saved results.
+
+### Core Scripts (`pipeline/`)
+* [`pipeline/run_monte_carlo.m`](pipeline/run_monte_carlo.m) — Perturbs the sound speed profile 20 times and runs Bellhop.
+* [`pipeline/compute_ensemble_stats.m`](pipeline/compute_ensemble_stats.m) — Loads simulation results and calculates adaptive green/yellow/red IQR thresholds.
+* [`pipeline/plot_spread_distribution.m`](pipeline/plot_spread_distribution.m) — Generates the 3-panel uncertainty chart (boxplot, histogram, and CDF).
+* [`pipeline/plot_SE_and_FOM.m`](pipeline/plot_SE_and_FOM.m) — Exports the 2D transmission loss field and 1D detection threshold curves.
+* [`pipeline/load_mc_results.m`](pipeline/load_mc_results.m) — Finds and loads saved `.mat` files by case number or test name.
+
+### Web Console (`html/`)
+* [`html/GeoSit_Tactical_Console.html`](html/GeoSit_Tactical_Console.html) — Main offline HTML5 tactical console comparing both sonar depths (`66 ft` and `328 ft`).
+* [`html/export_geosit_to_html.m`](html/export_geosit_to_html.m) — Builds standalone HTML consoles from MATLAB results using [`html/template_geosit_console.html`](html/template_geosit_console.html).
+
+### Folders
+* [`Inputs/`](Inputs) — Baseline ocean and seafloor profiles (`Test1`, `Test2`, `Test3`).
+* [`Outputs/Case_1/`](Outputs/Case_1) & [`Outputs/Case_3/`](Outputs/Case_3) — Saved `.mat` ensembles, PNG plots, and single-case HTML consoles.
+* [`bellhop/`](bellhop) — Bellhop Gaussian beam ray-tracing engine (`Misc/`, `ReadWrite/`).
+* [`Other/`](Other) — Archived scripts, raw bathymetry data, and old displays ([`Other/legacy/`](Other/legacy)).
+
+---
+
+### Input Options & Adding New Inputs
+* **`Test1.*` (Case 1):** North Atlantic HYCOM profile at **`20 m` (`66 ft`)** sonar depth (`-50°` to `+20°` launch angles).
+* **`Test2.*`:** Munk canonical profile (`35 m` uniform depth spacing; reference only).
+* **`Test3.*` (Case 3):** Same environment as `Test1.*`, with `Test3.env` changed to **`100 m` (`328 ft`)** sonar depth and `-50°` to `+50°` launch angles.
+* **To add a new input (`Test<N>`):** Copy `Inputs/Test1.*` to `Inputs/Test<N>.*`, edit `Inputs/Test<N>.env` (title, source depth, and launch angles), and run `run_workflow('full', 'Test<N>')`. Outputs save to `Outputs/Case_<N>/` and automatically appear in the HTML console.
 
 ---
 
@@ -73,7 +88,6 @@ Because acoustic spread changes with sensor depth (`source_depth_m`) and ocean l
 
 ### 1. Re-generate Plots & HTML Console (No Bellhop Rerun, ~5 sec)
 ```matlab
-addpath('MVP');
 run_workflow                                                    % Stage 2 + Stage 3 on newest case
 run_workflow('display', 'Outputs/Case_1/MonteCarlo_Results.mat') % Explicit Case 1 dataset
 run_workflow('display', 3)                                       % Explicit Case 3 + unified comparison
@@ -82,18 +96,17 @@ run_workflow('all_displays')                                    % Also regenerat
 
 ### 2. Full End-to-End Run (Physics + Stats + Console)
 ```matlab
-addpath('MVP');
 run_workflow('full', 'Test1')             % Run Bellhop MC (Test1 -> Outputs/Case_1/) + displays
 run_workflow('full', 'Test3', 20, 1500)   % New sensor depth (Test3 -> Outputs/Case_3/), auto-recalibrates IQR
 ```
 
 ### 3. Open the Web Console Offline
-* Double-click [`index.html`](index.html) or [`MVP/html/GeoSit_Tactical_Console.html`](MVP/html/GeoSit_Tactical_Console.html) in any browser for the unified **Case 1 (`66 ft`) + Case 3 (`328 ft`)** comparison console, or open [`Outputs/Case_1/GeoSit_Tactical_Console_1.html`](Outputs/Case_1/GeoSit_Tactical_Console_1.html) / [`Outputs/Case_3/GeoSit_Tactical_Console_3.html`](Outputs/Case_3/GeoSit_Tactical_Console_3.html) for standalone cases — no MATLAB or server required.
+* Double-click [`index.html`](index.html) or [`html/GeoSit_Tactical_Console.html`](html/GeoSit_Tactical_Console.html) in any browser for the unified **Case 1 (`66 ft`) + Case 3 (`328 ft`)** comparison console, or open [`Outputs/Case_1/GeoSit_Tactical_Console_1.html`](Outputs/Case_1/GeoSit_Tactical_Console_1.html) / [`Outputs/Case_3/GeoSit_Tactical_Console_3.html`](Outputs/Case_3/GeoSit_Tactical_Console_3.html) for standalone cases — no MATLAB or server required.
 
 ---
 
 ## Key Outputs
 Each case writes strictly to its own folder with zero duplicates:
-* [`MVP/html/GeoSit_Tactical_Console.html`](MVP/html/GeoSit_Tactical_Console.html): Unified multi-depth interactive HTML5 Tactical Console (Case 1 + Case 3 switcher).
+* [`html/GeoSit_Tactical_Console.html`](html/GeoSit_Tactical_Console.html): Unified multi-depth interactive HTML5 Tactical Console (`66 ft (20 m)` + `328 ft (100 m)` switcher).
 * `Outputs/Case_1/`: `MonteCarlo_Results.mat`, `Test_MC_*.shd.mat`, `TL_Spread_Distribution.png`, `GeoSit_Tactical_Console_1.html`, `Transmission_Loss_2D_Field.png`, `Transmission_Loss_Curves.png`.
 * `Outputs/Case_3/`: `MonteCarlo_Results_3.mat`, `Test_MC_*_3.shd.mat`, `TL_Spread_Distribution_3.png`, `GeoSit_Tactical_Console_3.html`, `Transmission_Loss_2D_Field_3.png`, `Transmission_Loss_Curves_3.png`.

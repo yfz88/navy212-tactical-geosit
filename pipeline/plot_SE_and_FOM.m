@@ -1,26 +1,16 @@
 function plot_SE_and_FOM(results_file)
-    % PLOT_SE_AND_FOM
-    % Generates Acoustic Foundation plots:
-    %   1. 2D Transmission Loss Field (Depth vs. Range, matching plot_TL2.m benchmark)
-    %   2. 1D Transmission Loss (TL) Monte Carlo Curves with FOM Detection Threshold Line
-    %
-    % Sonar Parameters (from user specification):
-    %   SL = 150 dB  (Source Level)
-    %   NL = 60 dB   (Ambient Noise Level)
-    %   DI = 20 dB   (Directivity Index)
-    %   DT = 6 dB    (Detection Threshold)
-    %   FOM = SL + DI - (NL + DT) = 150 + 20 - (60 + 6) = 104 dB
+    % PLOT_SE_AND_FOM  Exports 2D TL field and 1D Monte Carlo curves vs. FOM (104 dB).
+    %   FOM = SL(150) + DI(20) - (NL(60) + DT(6)) = 104 dB
     
     if nargin < 1
         results_file = [];
     end
 
     script_dir = fileparts(mfilename('fullpath'));
-    mvp_dir    = fileparts(script_dir);
     if ~exist('load_mc_results', 'file')
-        addpath(mvp_dir);
+        addpath(script_dir);
     end
-    [results_file, data, out_folder, version_suffix] = load_mc_results(results_file, script_dir);
+    [results_file, data, out_folder, version_suffix] = load_mc_results(results_file);
     r_km = data.r_km;
     z_m = data.z_m;
     TL_all = data.TL_all;
@@ -63,18 +53,13 @@ function plot_SE_and_FOM(results_file)
         tag_suffix = [' (', version_suffix, ')'];
     end
 
-    % -------------------------------------------------------------
-    % Figure 1: 2D Transmission Loss (TL) Field (Depth vs. Range)
-    % Matches NUWC plot_TL2.m standard benchmark styling
-    % -------------------------------------------------------------
+    %% 1. 2D Transmission Loss field (Depth vs. Range)
     fig1 = figure('Position', [80, 100, 950, 520], 'Name', ['2D Transmission Loss (TL) Field', tag_suffix]);
     
     imagesc(r_km, z_m, TL_full_mean);
     set(gca, 'YDir', 'reverse');
     
-    % Inverted jet colormap matching plot_TL2.m:
-    % Low TL (warm red/yellow = strong trapped sound), High TL (dark blue = shadow zones)
-    colormap(flipud(jet));
+    colormap(flipud(jet)); % Low TL (warm) = strong propagation, high TL (blue) = shadow
     caxis([70, 120]);
     cb = colorbar;
     cb.Label.String = 'Transmission Loss (TL) [dB]';
@@ -122,24 +107,17 @@ function plot_SE_and_FOM(results_file)
     grid on;
     set(gca, 'FontSize', 11);
     
-    % -------------------------------------------------------------
-    % Figure 2: Transmission Loss (TL) Curves & FOM Threshold
-    % -------------------------------------------------------------
+    %% 2. 1D Transmission Loss curves & FOM threshold
     fig2 = figure('Position', [120, 100, 950, 520], 'Name', ['Monte Carlo Transmission Loss & FOM', tag_suffix]);
     hold on;
-    
-    % Plot all Monte Carlo realizations
-    h_mc = plot(r_km, TL_all', 'Color', [0.75, 0.75, 0.75], 'LineWidth', 0.9);
-    
-    % Plot Ensemble Mean TL
+
+    h_mc   = plot(r_km, TL_all', 'Color', [0.75, 0.75, 0.75], 'LineWidth', 0.9);
     mean_TL = mean(TL_all, 1);
     h_mean = plot(r_km, mean_TL, 'b-', 'LineWidth', 2.4);
-    
-    % Plot FOM Detection Threshold Line
-    h_fom = yline(FOM, 'r--', sprintf('FOM = %d dB (Detection Threshold)', FOM), ...
-                  'LineWidth', 2.2, 'FontSize', 11, 'LabelVerticalAlignment', 'bottom');
-    
-    set(gca, 'YDir', 'reverse'); % Invert Y-axis so louder / less TL is higher
+    h_fom  = yline(FOM, 'r--', sprintf('FOM = %d dB (Detection Threshold)', FOM), ...
+                   'LineWidth', 2.2, 'FontSize', 11, 'LabelVerticalAlignment', 'bottom');
+
+    set(gca, 'YDir', 'reverse'); % Lower TL (stronger signal) appears higher on plot
     xlabel('Range (km)', 'FontSize', 12);
     ylabel('Transmission Loss (dB)', 'FontSize', 12);
     ylim([50, 130]);

@@ -1,10 +1,12 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/", "destination": "/MVP/html/GeoSit_Tactical_Console.html" },
-    { "source": "/console", "destination": "/MVP/html/GeoSit_Tactical_Console.html" },
-    { "source": "/workflow", "destination": "/MVP/html/workflow_diagram.html" },
-    { "source": "/influence", "destination": "/MVP/html/influence_map.html" }
+    { "source": "/", "destination": "/html/GeoSit_Tactical_Console.html" },
+    { "source": "/console", "destination": "/html/GeoSit_Tactical_Console.html" },
+    { "source": "/MVP/html/GeoSit_Tactical_Console", "destination": "/html/GeoSit_Tactical_Console.html" },
+    { "source": "/MVP/html/GeoSit_Tactical_Console.html", "destination": "/html/GeoSit_Tactical_Console.html" },
+    { "source": "/workflow", "destination": "/html/workflow_diagram.html" },
+    { "source": "/influence", "destination": "/html/influence_map.html" }
   ]
 }
 

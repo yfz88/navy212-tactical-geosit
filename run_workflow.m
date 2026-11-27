@@ -15,10 +15,13 @@ function ens = run_workflow(mode, varargin)
     % Extra trailing logical flags for 'display' / 'all_displays':
     %   run_workflow('display', 'Outputs/Case_1/MonteCarlo_Results.mat', open_browser, close_figs)
 
-    mvp_dir = fileparts(mfilename('fullpath'));
-    addpath(mvp_dir);
-    addpath(fullfile(mvp_dir, 'html'));
-    addpath(fullfile(mvp_dir, 'monte_carlo'));
+    repo_root = fileparts(mfilename('fullpath'));
+    addpath(repo_root);
+    addpath(fullfile(repo_root, 'pipeline'));
+    addpath(fullfile(repo_root, 'html'));
+    addpath(fullfile(repo_root, 'bellhop'));
+    addpath(fullfile(repo_root, 'bellhop', 'Misc'));
+    addpath(fullfile(repo_root, 'bellhop', 'ReadWrite'));
 
     if nargin < 1 || isempty(mode)
         mode = 'display';
@@ -56,7 +59,7 @@ function ens = run_workflow(mode, varargin)
     end
 
     fprintf('\n=== [WORKFLOW STAGE 2/3] ENSEMBLE & IQR CALIBRATION ===\n');
-    ens = compute_ensemble_stats(results_arg, mvp_dir);
+    ens = compute_ensemble_stats(results_arg);
     cs  = ens.color_scale;
     fprintf('  Sensor Depth: %.0f ft (%.1f m) | Target Depths: %d\n', ...
             ens.ownship_depth_m * 3.28084, ens.ownship_depth_m, ens.n_depths);
@@ -82,7 +85,7 @@ function ens = run_workflow(mode, varargin)
                 ens_list{ci} = ens;
                 default_case = ci - 1;
             else
-                ens_list{ci} = compute_ensemble_stats(case_mats{ci}, mvp_dir);
+                ens_list{ci} = compute_ensemble_stats(case_mats{ci});
                 plot_spread_distribution(ens_list{ci}, close_figs);
             end
             % Export single-case HTML directly inside each Case folder
