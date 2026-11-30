@@ -78,19 +78,26 @@ function ens = run_workflow(mode, varargin)
     % Discover all simulated case folders (Outputs/Case_1, Case_3, ...)
     case_mats = discover_case_mats(ens.repo_root);
     if numel(case_mats) >= 2
-        ens_list     = cell(1, numel(case_mats));
-        default_case = 0;
+        ens_list = cell(1, numel(case_mats));
+        depths_m = zeros(1, numel(case_mats));
+        is_curr  = false(1, numel(case_mats));
         for ci = 1:numel(case_mats)
             if strcmpi(case_mats{ci}, ens.results_file)
                 ens_list{ci} = ens;
-                default_case = ci - 1;
+                is_curr(ci)  = true;
             else
                 ens_list{ci} = compute_ensemble_stats(case_mats{ci});
                 plot_spread_distribution(ens_list{ci}, close_figs);
             end
+            depths_m(ci) = ens_list{ci}.ownship_depth_m;
             % Export single-case HTML directly inside each Case folder
             export_geosit_to_html(ens_list{ci}, '', false);
         end
+        [~, depth_order] = sort(depths_m, 'ascend');
+        ens_list = ens_list(depth_order);
+        is_curr  = is_curr(depth_order);
+        idx_curr = find(is_curr, 1, 'first');
+        if isempty(idx_curr), default_case = 0; else, default_case = idx_curr - 1; end
         fprintf('  Multi-Case Comparison (%d cases) -> Exporting unified HTML console...\n', numel(ens_list));
         export_geosit_to_html(ens_list, '', open_browser, default_case);
     else

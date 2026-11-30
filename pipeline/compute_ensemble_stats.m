@@ -90,17 +90,33 @@ function ens = compute_ensemble_stats(results_arg)
         preset_idx = 1;
     end
 
-    % Clean r ~ 0 infinities once per depth realization & compute spreads
+    % Clean all non-finite TL values (r ~ 0 singularities & shadow-zone Inf) & compute spreads
     spread_mat = zeros(n_depths, Nr);
     for di = 1:n_depths
         tl_mat = reshape(TL_cube(:, di, :), N_mc, Nr);
         for row = 1:N_mc
-            idx_fin = find(~isinf(tl_mat(row, :)), 1, 'first');
-            if ~isempty(idx_fin) && idx_fin > 1
-                tl_mat(row, 1:idx_fin-1) = tl_mat(row, idx_fin);
-            elseif isempty(idx_fin)
-                tl_mat(row, :) = 140;
+            row_vals = tl_mat(row, :);
+            fin_mask = isfinite(row_vals);
+            if all(fin_mask)
+                continue;
             end
+            idx_fin = find(fin_mask, 1, 'first');
+            if isempty(idx_fin)
+                tl_mat(row, :) = 140;
+                continue;
+            end
+            if idx_fin > 1
+                row_vals(1:idx_fin-1) = row_vals(idx_fin);
+                fin_mask(1:idx_fin-1) = true;
+            end
+            if ~all(fin_mask)
+                if nnz(fin_mask) >= 2
+                    row_vals(~fin_mask) = interp1(r_km(fin_mask), row_vals(fin_mask), r_km(~fin_mask), 'linear', 'extrap');
+                else
+                    row_vals(~fin_mask) = row_vals(idx_fin);
+                end
+            end
+            tl_mat(row, :) = row_vals;
         end
         TL_cube(:, di, :) = tl_mat;
 

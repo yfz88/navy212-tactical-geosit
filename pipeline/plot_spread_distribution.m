@@ -18,9 +18,6 @@ function plot_spread_distribution(results_or_ens, close_fig)
     depth_stats    = ens.depth_stats;
     all_cdfs_x     = ens.all_cdfs_x;
     all_cdfs_y     = ens.all_cdfs_y;
-    btn_keys       = ens.btn_keys;
-    btn_labels     = ens.btn_labels;
-    btn_tooltips   = ens.btn_tooltips;
     preset_keys    = ens.preset_keys;
     n_depths       = ens.n_depths;
     out_folder     = ens.out_folder;
@@ -51,32 +48,19 @@ function plot_spread_distribution(results_or_ens, close_fig)
     fig_x = max(20, round((screen_sz(3) - fig_w) / 2));
     fig_y = max(30, round((screen_sz(4) - fig_h) / 2));
 
+    vis_mode = 'on';
+    if close_fig
+        vis_mode = 'off';
+    end
     fig = figure('Position', [fig_x, fig_y, fig_w, fig_h], 'Color', c_bg_dark, ...
                  'Name', 'ALL-DEPTH ACOUSTIC UNCERTAINTY IQR & DISTRIBUTION', ...
-                 'MenuBar', 'none', 'NumberTitle', 'off');
+                 'MenuBar', 'none', 'NumberTitle', 'off', 'Visible', vis_mode);
 
-    annotation('textbox', [0.06, 0.928, 0.42, 0.050], ...
-               'String', '\bf[ALL-DEPTH SPREAD & IQR BOXPLOT]', ...
+    annotation('textbox', [0.06, 0.928, 0.88, 0.050], ...
+               'String', sprintf('\\bf[ALL-DEPTH SPREAD & IQR BOXPLOT — %d FT (%d M) SONAR]', ...
+                                 round(ens.ownship_depth_m * 3.28084), round(ens.ownship_depth_m)), ...
                'Color', c_active, 'FontSize', 10.5, 'FontName', 'Consolas', ...
                'EdgeColor', 'none', 'BackgroundColor', 'none');
-
-    btn_panel = uipanel('Parent', fig, 'Position', [0.46, 0.922, 0.48, 0.056], ...
-                        'BackgroundColor', [0.05, 0.08, 0.12], 'BorderColor', [0.20, 0.45, 0.55]);
-
-    n_btns = length(btn_keys);
-    btn_handles = gobjects(n_btns, 1);
-    for b = 1:n_btns
-        bx = (b - 1) / n_btns + 0.008;
-        bw = (1 / n_btns) - 0.016;
-        k_str = btn_keys{b};
-        btn_handles(b) = uicontrol('Parent', btn_panel, 'Style', 'pushbutton', 'Units', 'normalized', ...
-                  'Position', [bx, 0.12, bw, 0.76], ...
-                  'String', btn_labels{b}, ...
-                  'BackgroundColor', [0.09, 0.14, 0.20], 'ForegroundColor', [0.60, 0.75, 0.85], ...
-                  'FontSize', 8.5, 'FontWeight', 'bold', 'FontName', 'Consolas', ...
-                  'TooltipString', btn_tooltips{b}, ...
-                  'Callback', @(~, ~) set_active_key(k_str));
-    end
 
     ax_box = subplot('Position', [0.08, 0.765, 0.86, 0.110]);
     set(ax_box, 'Color', c_ax_bg, 'XColor', c_text, 'YColor', c_text);
@@ -166,14 +150,6 @@ function plot_spread_distribution(results_or_ens, close_fig)
         if ~isfield(depth_stats, k_in), return; end
         active_key = k_in;
         s = depth_stats.(active_key);
-
-        for bi = 1:n_btns
-            if strcmp(btn_keys{bi}, active_key)
-                set(btn_handles(bi), 'BackgroundColor', [0.10, 0.48, 0.42], 'ForegroundColor', 'w', 'FontWeight', 'bold');
-            else
-                set(btn_handles(bi), 'BackgroundColor', [0.09, 0.14, 0.20], 'ForegroundColor', [0.60, 0.75, 0.85], 'FontWeight', 'normal');
-            end
-        end
 
         for ci = 1:length(cdf_keys)
             if isgraphics(h_cdf_lines(ci))
@@ -325,21 +301,40 @@ function plot_spread_distribution(results_or_ens, close_fig)
         mkdir(out_folder);
     end
     png_out = fullfile(out_folder, ['TL_Spread_Distribution', version_suffix, '.png']);
-    try
-        drawnow;
-        pause(0.15);
-        frame = getframe(fig);
-        imwrite(frame.cdata, png_out);
-    catch
-        try
-            exportgraphics(fig, png_out, 'Resolution', 180, 'BackgroundColor', c_bg_dark);
-        catch
+    if isgraphics(fig)
+        exported_ok = false;
+        if ~close_fig
             try
-                print(fig, png_out, '-dpng', '-r200');
+                drawnow;
+                pause(0.15);
+                if isgraphics(fig)
+                    frame = getframe(fig);
+                    imwrite(frame.cdata, png_out);
+                    exported_ok = true;
+                end
             catch
-                saveas(fig, png_out);
             end
         end
+        if ~exported_ok && isgraphics(fig)
+            try
+                exportgraphics(fig, png_out, 'Resolution', 180, 'BackgroundColor', c_bg_dark);
+                exported_ok = true;
+            catch
+                try
+                    print(fig, png_out, '-dpng', '-r200');
+                    exported_ok = true;
+                catch
+                    try
+                        saveas(fig, png_out);
+                        exported_ok = true;
+                    catch ME
+                        warning('plot_spread_distribution:ExportFailed', 'Could not export %s: %s', png_out, ME.message);
+                    end
+                end
+            end
+        end
+    else
+        warning('plot_spread_distribution:InvalidFigure', 'Figure handle closed before exporting %s.', png_out);
     end
 
     fprintf('  Spread distribution figure exported: %s\n', png_out);

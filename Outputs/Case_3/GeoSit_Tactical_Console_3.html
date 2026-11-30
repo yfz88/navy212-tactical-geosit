@@ -31,7 +31,7 @@
     background-color: var(--bg-dark);
     color: var(--text-white);
     font-family: ui-monospace, SFMono-Regular, "Consolas", "Liberation Mono", Menlo, monospace;
-    font-size: 13px;
+    font-size: 14.5px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -40,7 +40,7 @@
   header {
     background: linear-gradient(180deg, #0f172a 0%, #090e17 100%);
     border-bottom: 1px solid var(--panel-border);
-    padding: 10px 20px;
+    padding: 11px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -65,13 +65,13 @@
     50% { opacity: 0.6; transform: scale(0.9); }
   }
   .title-group h1 {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 700;
     letter-spacing: 0.8px;
     color: #f1f5f9;
   }
   .title-group p {
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--text-muted);
     letter-spacing: 0.4px;
   }
@@ -85,7 +85,7 @@
     border: 1px solid #334155;
     padding: 5px 12px;
     border-radius: 4px;
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--cyan);
     letter-spacing: 0.5px;
   }
@@ -94,7 +94,7 @@
     color: #e2e8f0;
     border: 1px solid #475569;
     padding: 6px 14px;
-    font-size: 11px;
+    font-size: 12.5px;
     font-family: inherit;
     font-weight: 600;
     border-radius: 4px;
@@ -106,23 +106,35 @@
     border-color: var(--cyan);
     color: #ffffff;
   }
+  .btn-action.active {
+    background: #0e7490;
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  #btnGrayscale {
+    min-width: 100px;
+    text-align: center;
+  }
+  body.grayscale-mode {
+    filter: grayscale(100%);
+  }
 
   main {
     flex: 1;
     display: flex;
     padding: 12px 18px;
     gap: 16px;
-    max-width: 1360px;
+    max-width: 1440px;
     margin: 0 auto;
     width: 100%;
-    align-items: flex-start;
+    align-items: stretch;
   }
 
-  /* LEFT RADAR PPI COLUMN - BALANCED 500px */
+  /* LEFT RADAR PPI COLUMN */
   .radar-column {
-    flex: 0 0 500px;
-    width: 500px;
-    max-width: 500px;
+    flex: 0 0 520px;
+    width: 520px;
+    max-width: 520px;
     background: var(--panel-bg);
     border: 1px solid var(--panel-border);
     border-radius: 6px;
@@ -137,8 +149,8 @@
   .radar-container {
     position: relative;
     width: 100%;
-    max-width: 480px;
-    aspect-ratio: 680 / 744;
+    max-width: 500px;
+    aspect-ratio: 680 / 758;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -150,46 +162,13 @@
     cursor: crosshair;
   }
 
-  /* MINIMAL NON-OBSTRUCTING RADAR CORNER TAGS */
-  .hud-tag-tl {
-    position: absolute;
-    top: 4px;
-    left: 4px;
-    background: rgba(8, 14, 22, 0.85);
-    border: 1px solid #334155;
-    border-radius: 4px;
-    padding: 3px 7px;
-    font-size: 9px;
-    font-weight: 700;
-    color: #5eead4;
-    letter-spacing: 0.4px;
-  }
-  .hud-overlay-topright-pin {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid #475569;
-    border-radius: 4px;
-    padding: 3px 7px;
-    font-size: 9px;
-    color: var(--text-muted);
-    pointer-events: none;
-    transition: all 0.2s ease;
-  }
-  .hud-overlay-topright-pin.pinned {
-    border-color: var(--yellow);
-    color: var(--yellow);
-    background: rgba(40, 30, 10, 0.9);
-  }
-
   /* OCEAN ENVIRONMENT & PLATFORM TELEMETRY CARD */
   .ocean-meta-card {
     width: 100%;
     background: #0a1019;
     border: 1px solid #263449;
     border-radius: 5px;
-    padding: 9px 11px;
+    padding: 10px 12px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px 12px;
@@ -201,65 +180,18 @@
     min-width: 0;
   }
   .meta-k {
-    font-size: 9.5px;
-    color: #7dd3fc;
+    font-size: 11px;
+    color: #bae6fd;
     font-weight: 700;
     letter-spacing: 0.45px;
   }
   .meta-v {
-    font-size: 11.5px;
-    color: #f1f5f9;
+    font-size: 13.5px;
+    color: #ffffff;
     font-weight: 700;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-  .sensor-header-group {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid #334155;
-    padding: 3px 6px 3px 9px;
-    border-radius: 5px;
-  }
-  .sensor-header-lbl {
-    font-size: 10px;
-    font-weight: 700;
-    color: #7dd3fc;
-    letter-spacing: 0.45px;
-    white-space: nowrap;
-  }
-  .sensor-switch-row {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .sensor-btn {
-    background: #111a28;
-    border: 1px solid #334155;
-    color: #94a3b8;
-    padding: 4px 10px;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.12s ease;
-    text-align: center;
-    white-space: nowrap;
-  }
-  .sensor-btn:hover {
-    background: #1e293b;
-    border-color: #64748b;
-    color: #e2e8f0;
-  }
-  .sensor-btn.active {
-    background: #0e7490;
-    border-color: #38bdf8;
-    color: #ffffff;
-    font-weight: 700;
-    box-shadow: 0 0 8px rgba(56, 189, 248, 0.25);
   }
   .badge-sep {
     color: #475569;
@@ -303,7 +235,7 @@
     gap: 12px;
   }
   .glossary-header h2 {
-    font-size: 13.5px;
+    font-size: 15px;
     color: var(--cyan);
     letter-spacing: 0.5px;
   }
@@ -314,7 +246,7 @@
     border-radius: 4px;
     padding: 4px 10px;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 12.5px;
     cursor: pointer;
   }
   .glossary-close:hover {
@@ -334,7 +266,7 @@
     border-left: 3px solid var(--green);
     border-radius: 4px;
     padding: 9px 12px;
-    font-size: 11px;
+    font-size: 12.5px;
     color: #cbd5e1;
     line-height: 1.5;
   }
@@ -359,20 +291,20 @@
   .glossary-item-code {
     font-weight: 700;
     color: var(--cyan);
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .glossary-item-val {
-    font-size: 10px;
+    font-size: 11.5px;
     color: #99f6e4;
   }
   .glossary-item-name {
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
     color: #f1f5f9;
     margin-bottom: 3px;
   }
   .glossary-item-desc {
-    font-size: 10px;
+    font-size: 11.5px;
     color: var(--text-muted);
     line-height: 1.4;
   }
@@ -401,6 +333,7 @@
     min-width: 480px;
   }
   .chart-card {
+    flex: 1;
     background: var(--panel-bg);
     border: 1px solid var(--panel-border);
     border-radius: 6px;
@@ -416,21 +349,24 @@
     margin-bottom: 6px;
   }
   .chart-title {
-    font-size: 11.5px;
+    font-size: 13.5px;
     font-weight: 700;
     color: #e2e8f0;
     letter-spacing: 0.4px;
   }
   .chart-subtitle {
-    font-size: 10px;
+    font-size: 12px;
     color: var(--text-muted);
   }
   .chart-canvas-wrapper {
     position: relative;
     width: 100%;
-    height: 140px;
+    flex: 1;
+    min-height: 172px;
   }
   .chart-canvas-wrapper canvas {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     display: block;
@@ -454,7 +390,7 @@
     gap: 8px;
   }
   .depth-label {
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
     color: #7dd3fc;
     letter-spacing: 0.5px;
@@ -464,24 +400,15 @@
     align-items: center;
     gap: 8px;
   }
-  .depth-range-pill {
-    font-size: 10.5px;
-    color: #cbd5e1;
-    background: #0f172a;
-    border: 1px solid #334155;
-    padding: 2px 8px;
-    border-radius: 4px;
-    white-space: nowrap;
-  }
   .depth-readout {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--cyan);
     background: rgba(20, 217, 217, 0.12);
     border: 1px solid rgba(20, 217, 217, 0.45);
     padding: 2px 9px;
     border-radius: 4px;
-    min-width: 74px;
+    min-width: 78px;
     text-align: center;
   }
   .depth-slider-row {
@@ -490,9 +417,9 @@
     gap: 10px;
   }
   .depth-bound {
-    font-size: 10px;
+    font-size: 11.5px;
     color: var(--text-muted);
-    min-width: 48px;
+    min-width: 54px;
     text-align: center;
     white-space: nowrap;
   }
@@ -543,7 +470,7 @@
     color: #94a3b8;
     padding: 6px 4px;
     font-family: inherit;
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 500;
     border-radius: 4px;
     cursor: pointer;
@@ -572,7 +499,7 @@
     display: flex;
     flex-direction: column;
     gap: 7px;
-    font-size: 11.5px;
+    font-size: 13px;
     line-height: 1.45;
     color: #ffffff;
     box-shadow: 0 4px 16px rgba(0,0,0,0.6);
@@ -585,7 +512,7 @@
     font-weight: normal;
   }
   .hotkey-legend {
-    font-size: 10px;
+    font-size: 11.5px;
     color: var(--text-dim);
     text-align: center;
     margin-top: 4px;
@@ -599,22 +526,14 @@
     <div class="status-dot"></div>
     <div class="title-group">
       <h1>SONAR DETECTION &amp; ACOUSTIC UNCERTAINTY CONSOLE</h1>
-      <p id="headerSubtitle">NORTH ATLANTIC OCEAN &bull; 3.0 kHz SONAR &bull; 20-RUN MONTE CARLO ENSEMBLE</p>
     </div>
   </div>
   <div class="header-right">
-    <div class="sensor-header-group" id="sensorSwitchWrap" style="display:none;" title="Switch fixed ownship sonar depth">
-      <span class="sensor-header-lbl">SONAR DEPTH:</span>
-      <div class="sensor-switch-row" id="sensorSwitchRow"></div>
-    </div>
-    <div class="hud-badge" id="sonarBudgetBadge">
+    <div class="hud-badge" id="sonarBudgetBadge" title="Figure of Merit threshold (click ? Terms for equation)">
       FOM: <strong id="fomBadgeVal">104 dB</strong>
-      <span class="badge-sep">|</span>
-      SL <span id="slBadgeVal">150</span> +
-      DI <span id="diBadgeVal">20</span> &minus;
-      (NL <span id="nlBadgeVal">60</span> +
-      DT <span id="dtBadgeVal">6</span>)
     </div>
+    <button class="btn-action" id="btnGrayscale" title="Toggle monochrome grayscale mode">Grayscale</button>
+    <button class="btn-action" id="btnGuide" title="Brief overview of console panels and controls">? Console Guide</button>
     <button class="btn-action" id="btnGlossary" title="Explain sonar equation constants and terms">? Terms</button>
     <button class="btn-action" id="btnLockToggle" title="Lock current range pin (or press Space)">Lock Pin</button>
   </div>
@@ -625,27 +544,38 @@
   <div class="radar-column">
     <div class="radar-container" id="radarWrapper">
       <canvas id="radarCanvas"></canvas>
+    </div>
 
-      <!-- Minimal Non-Obstructing Corner Tags -->
-      <div class="hud-tag-tl">PPI SCOPE</div>
-      <div class="hud-overlay-topright-pin" id="pinStatusBadge">
-        [LIVE HOVER MODE]
+    <!-- OWNSHIP SONAR DEPTH SLIDER & PRESET BUTTONS -->
+    <div class="depth-panel" id="sensorSwitchWrap" style="display:none; width:100%;" title="Switch fixed ownship sonar depth">
+      <div class="depth-header-row">
+        <div class="depth-label" id="sensorPanelLabel">SONAR DEPTH (66 ft &ndash; 328 ft):</div>
+        <div class="depth-header-right">
+          <div class="depth-readout" id="sensorReadout">66 ft</div>
+        </div>
       </div>
+      <div class="depth-slider-row">
+        <span class="depth-bound" id="sensorMinLbl">66 ft</span>
+        <input type="range" id="sensorSlider" class="depth-slider" min="0" max="2" step="1" value="0" list="sensorSliderTicks" aria-label="Ownship Sonar Depth">
+        <datalist id="sensorSliderTicks"></datalist>
+        <span class="depth-bound" id="sensorMaxLbl">328 ft</span>
+      </div>
+      <div class="depth-button-row" id="sensorSwitchRow"></div>
     </div>
 
     <!-- OCEAN ENVIRONMENT, BATHYMETRY & PLATFORM CARD -->
     <div class="ocean-meta-card">
       <div class="meta-cell">
-        <div class="meta-k">OCEAN LOCATION</div>
-        <div class="meta-v" id="metaLocation">North Atlantic Ocean</div>
+        <div class="meta-k">OCEAN &amp; MODEL</div>
+        <div class="meta-v" id="metaLocation">North Atlantic &bull; BELLHOP</div>
       </div>
       <div class="meta-cell">
         <div class="meta-k">OCEAN DEPTH (SEAFLOOR)</div>
         <div class="meta-v" id="metaOceanDepth">7,418 &ndash; 9,885 ft</div>
       </div>
       <div class="meta-cell">
-        <div class="meta-k">CURRENT DEPTH (SENSOR)</div>
-        <div class="meta-v" id="metaReceiverDepth">66 ft (Fixed)</div>
+        <div class="meta-k">SONAR FREQ &amp; SURFACE SSP</div>
+        <div class="meta-v" id="metaFreqSsp">3.0 kHz &bull; 1,513 m/s</div>
       </div>
       <div class="meta-cell">
         <div class="meta-k">THERMOCLINE DEPTH</div>
@@ -660,8 +590,8 @@
     <!-- 1D TRANSMISSION LOSS CARD -->
     <div class="chart-card">
       <div class="chart-header">
-        <div class="chart-title" id="tlChartTitle">ACOUSTIC TL &mdash; TRANSMISSION LOSS (<span id="tlDepthSpan">331 ft</span> TARGET)</div>
-        <div class="chart-subtitle">20-Run Monte Carlo Spread (&Delta;TL)</div>
+        <div class="chart-title" id="tlChartTitle">ACOUSTIC TRANSMISSION LOSS (TL)</div>
+        <div class="chart-subtitle">20 Monte Carlo Runs + Mean TL</div>
       </div>
       <div class="chart-canvas-wrapper">
         <canvas id="tlCanvas"></canvas>
@@ -671,7 +601,7 @@
     <!-- PROBABILITY OF DETECTION CARD -->
     <div class="chart-card">
       <div class="chart-header">
-        <div class="chart-title" id="pdChartTitle">PROBABILITY OF DETECTION P_d(r) (<span id="pdDepthSpan">331 ft</span> TARGET)</div>
+        <div class="chart-title" id="pdChartTitle">PROBABILITY OF DETECTION (Pd)</div>
         <div class="chart-subtitle">Fraction with TL &le; FOM</div>
       </div>
       <div class="chart-canvas-wrapper">
@@ -684,7 +614,6 @@
       <div class="depth-header-row">
         <div class="depth-label" id="depthPanelLabel">TARGET DEPTH (33 ft &ndash; 3,306 ft):</div>
         <div class="depth-header-right">
-          <div class="depth-range-pill" id="depthMaxRangePill">Max Range: 22.6 kyd (&plusmn;0.1)</div>
           <div class="depth-readout" id="depthReadout">331 ft</div>
         </div>
       </div>
@@ -699,16 +628,53 @@
     <!-- LIVE CURSOR / PIN INSPECTOR BOX -->
     <div class="inspector-card" id="inspectorBox">
       <div class="inspector-line" id="inspLine1">[CURSOR: 22.6 kyd] &nbsp;|&nbsp; P_d = 50% (+0.0 dB vs FOM) &nbsp;|&nbsp; Seafloor: 9,180 ft</div>
-      <div class="inspector-line" id="inspLine2">RELIABILITY : <span class="stat-badge" id="inspStatus">HIGH CONFIDENCE (GREEN)</span> &nbsp;|&nbsp; Acoustic Spread: &Delta;TL = 3.8 dB (&plusmn;1.9 dB)</div>
-      <div class="inspector-line" id="inspLine3">OCEAN CAUSE : Range Boundary: Max detection range (~22.6 kyd)</div>
-    </div>
-
-    <div class="hotkey-legend">
-      Click/Space: Lock Pin &bull; [1-5] Quick Depth &bull; [&uarr;/&darr;] Step Target Depth &bull; [&larr;/&rarr;] Nudge &plusmn;0.2 kyd &bull; [? Terms] Sonar Definitions
+      <div class="inspector-line" id="inspLine2">SPREAD TIER : <span class="stat-badge" id="inspStatus">LOW</span> &nbsp;|&nbsp; TL Spread (Max &minus; Min): 3.8 dB</div>
+      <div class="inspector-line" id="inspLine3">OCEAN CAUSE : Near Detection Limit (~22.6 kyd)</div>
     </div>
 
   </div>
 </main>
+
+<!-- CONSOLE COMPONENTS GUIDE MODAL -->
+<div class="glossary-backdrop" id="guideBackdrop" aria-hidden="true">
+  <div class="glossary-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="glossary-header">
+      <h2 id="guideTitle">CONSOLE COMPONENTS GUIDE</h2>
+      <button class="glossary-close" id="btnCloseGuide" type="button">Close [Esc]</button>
+    </div>
+    <div class="glossary-body">
+      <div class="glossary-eq">
+        <strong>How It Works:</strong> We run the <strong>BELLHOP</strong> sound model <strong>20 times</strong> using North Atlantic water data and NOAA seafloor depths. Each run shifts the ocean's warm/cold layer (<strong>thermocline</strong>) up or down like underwater waves (&plusmn;8 m) and slightly nudges sound speed.<br>
+        <span style="color:#94a3b8;"><strong>Signal Spread (Max &minus; Min dB)</strong> shows how much the signal jumps across those 20 runs: <strong>Low</strong> (steady), <strong>Medium</strong> (moderate change), and <strong>High</strong> (unstable).</span>
+      </div>
+      <div class="glossary-grid">
+        <div class="glossary-item">
+          <div class="glossary-item-head"><span class="glossary-item-code">Step 1</span><span class="glossary-item-val">Left Column</span></div>
+          <div class="glossary-item-name">Pick Your Sonar Depth</div>
+          <div class="glossary-item-desc">Choose 66 ft (above the warm/cold layer), 197 ft (near it), or 328 ft (below it) to see how your sonar's reach changes.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-item-head"><span class="glossary-item-code">Step 2</span><span class="glossary-item-val">Mid Right</span></div>
+          <div class="glossary-item-name">Pick Target Depth</div>
+          <div class="glossary-item-desc">Drag the slider or click a preset (33–3,306 ft) to see what happens when the target is at different depths.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-item-head"><span class="glossary-item-code">Step 3</span><span class="glossary-item-val">Top Right</span></div>
+          <div class="glossary-item-name">Check Detection Limits</div>
+          <div class="glossary-item-desc"><strong>Worst Case</strong> is the closest range where any run loses the target. <strong>Mean Cutoff</strong> is where the average signal drops out.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-item-head"><span class="glossary-item-code">Step 4</span><span class="glossary-item-val">Radar &amp; Bottom Right</span></div>
+          <div class="glossary-item-name">Hover or Lock a Point</div>
+          <div class="glossary-item-desc">Move over the radar or graphs (click or Space to lock) to check detection odds, seafloor depth, and why the signal changed.</div>
+        </div>
+      </div>
+      <div class="glossary-eq" style="border-left-color: var(--cyan);">
+        <strong>Shortcuts &amp; Controls:</strong> &nbsp;<code>Click / Space</code> Lock Pin &bull; <code>1&ndash;5</code> Quick Target Depth &bull; <code>&uarr; / &darr;</code> Step Target Depth &bull; <code>&larr; / &rarr;</code> Nudge &plusmn;0.2 kyd &bull; <code>Esc</code> Close Modal
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- SONAR EQUATION TERMS MODAL -->
 <div class="glossary-backdrop" id="glossaryBackdrop" aria-hidden="true">
@@ -828,24 +794,41 @@ const COLOR_GREEN = "#14D199";
 const COLOR_YELLOW = "#FAD91F";
 const COLOR_RED = "#F23333";
 
+let isGrayscale = false;
+function getPalette() {
+  if (isGrayscale) {
+    return {
+      low: [229, 229, 229],   med: [144, 144, 144], high: [58, 58, 58],
+      lowHex: "#E5E5E5",      medHex: "#909090",    highHex: "#3A3A3A",
+      lowTextHex: "#E5E5E5",  medTextHex: "#B0B0B0", highCapHex: "#9E9E9E"
+    };
+  }
+  return {
+    low: [20, 209, 153],      med: [250, 217, 31],  high: [242, 51, 51],
+    lowHex: COLOR_GREEN,      medHex: COLOR_YELLOW, highHex: COLOR_RED,
+    lowTextHex: COLOR_GREEN,  medTextHex: COLOR_YELLOW, highCapHex: "#f87171"
+  };
+}
+
 function getSpreadColor(val) {
+  const pal = getPalette();
   if (val <= TH_FLAT) {
-    return [20, 209, 153]; // Solid Cyany Green (#14D199)
+    return pal.low;
   } else if (val <= TH_YEL) {
     const denom = Math.max(1e-6, TH_YEL - TH_FLAT);
     const t = (val - TH_FLAT) / denom;
     return [
-      Math.round((1 - t) * 20 + t * 250),
-      Math.round((1 - t) * 209 + t * 217),
-      Math.round((1 - t) * 153 + t * 31)
+      Math.round((1 - t) * pal.low[0] + t * pal.med[0]),
+      Math.round((1 - t) * pal.low[1] + t * pal.med[1]),
+      Math.round((1 - t) * pal.low[2] + t * pal.med[2])
     ];
   } else {
     const denom = Math.max(1e-6, MAX_SPREAD - TH_YEL);
     const t = Math.min(1.0, Math.max(0.0, (val - TH_YEL) / denom));
     return [
-      Math.round((1 - t) * 250 + t * 242),
-      Math.round((1 - t) * 217 + t * 51),
-      Math.round((1 - t) * 31 + t * 51)
+      Math.round((1 - t) * pal.med[0] + t * pal.high[0]),
+      Math.round((1 - t) * pal.med[1] + t * pal.high[1]),
+      Math.round((1 - t) * pal.med[2] + t * pal.high[2])
     ];
   }
 }
@@ -889,19 +872,19 @@ function setupCanvas(canvas) {
 
 // RADAR PPI REUSABLE OFFSCREEN LAYERS (CONSTANT MEMORY ACROSS 100 SLIDER DEPTHS)
 const RADAR_W = 680;
-const RADAR_H = 744;
+const RADAR_H = 758;
 const RADAR_CX = RADAR_W / 2;
 const RADAR_CY = 318;
 const RADAR_R_PX_MAX = 268;
 let RADAR_SCALE = RADAR_R_PX_MAX / 43.7;
-const RADAR_CB_BOX_X = 24;
-const RADAR_CB_BOX_Y = 634;
-const RADAR_CB_BOX_W = RADAR_W - 48;
-const RADAR_CB_BOX_H = 100;
-const RADAR_CB_X = 48;
+const RADAR_CB_BOX_X = 20;
+const RADAR_CB_BOX_Y = 632;
+const RADAR_CB_BOX_W = RADAR_W - 40;
+const RADAR_CB_BOX_H = 116;
+const RADAR_CB_X = 40;
 const RADAR_CB_Y = 668;
-const RADAR_CB_W = RADAR_W - 96;
-const RADAR_CB_H = 22;
+const RADAR_CB_W = RADAR_W - 80;
+const RADAR_CB_H = 26;
 
 let radarOverlayCanvas = null;
 let radarFieldCanvas = null;
@@ -1020,24 +1003,24 @@ function getRadarOverlay() {
     ctx.stroke();
 
     // Distance Label Pill right below tick
-    const pillW = 44;
-    const pillH = 18;
+    const pillW = 52;
+    const pillH = 20;
     const pillX = cx + rPx - pillW / 2;
     const pillY = cy + 8;
-    ctx.fillStyle = "rgba(4, 8, 16, 0.88)";
+    ctx.fillStyle = "rgba(2, 6, 14, 0.94)";
     ctx.beginPath();
     if (ctx.roundRect) {
-      ctx.roundRect(pillX, pillY, pillW, pillH, 3);
+      ctx.roundRect(pillX, pillY, pillW, pillH, 4);
     } else {
       ctx.rect(pillX, pillY, pillW, pillH);
     }
     ctx.fill();
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
-    ctx.lineWidth = 0.8;
+    ctx.strokeStyle = "#64748b";
+    ctx.lineWidth = 1.0;
     ctx.stroke();
 
-    ctx.fillStyle = "#f1f5f9";
-    ctx.font = "bold 12px Consolas, monospace";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 13.5px Consolas, monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(`${rm} kyd`, cx + rPx, pillY + pillH / 2 + 0.5);
@@ -1070,9 +1053,9 @@ function getRadarOverlay() {
 
     if (isMajor) {
       let lbl = (deg === 0) ? "000° N" : (deg === 90) ? "090° E" : (deg === 180) ? "180° S" : (deg === 270) ? "270° W" : `${String(deg).padStart(3, '0')}°`;
-      const rLbl = rPixelMax + 18;
-      ctx.fillStyle = "#7dd3fc";
-      ctx.font = "bold 9.5px Consolas, monospace";
+      const rLbl = rPixelMax + 19;
+      ctx.fillStyle = "#bae6fd";
+      ctx.font = "bold 12px Consolas, monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(lbl, cx + rLbl * sx, cy + rLbl * cy_deg);
@@ -1106,29 +1089,44 @@ function getRadarOverlay() {
   const cbW = RADAR_CB_W;
   const cbH = RADAR_CB_H;
 
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = "bold 13.5px Consolas, monospace";
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "bold 17px Consolas, monospace";
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillText(`SIGNAL SPREAD / FADING (\u0394TL \u00B7 ${RECEIVER_DEPTH_FT} IQR)`, cbX, cbY - 17);
-  if (typeof COLOR_SCALE.median === 'number') {
-    ctx.fillStyle = "#64748b";
-    ctx.font = "11.5px Consolas, monospace";
-    ctx.textAlign = "right";
-    ctx.fillText(`Med ${COLOR_SCALE.median.toFixed(1)} | Whisker ${TUKEY_HI.toFixed(1)} dB`, cbX + cbW, cbY - 17);
-  }
+  ctx.fillText("SIGNAL SPREAD (Max - Min, dB)", cbX, cbY - 19);
 
+  const pal = getPalette();
   const grad = ctx.createLinearGradient(cbX, 0, cbX + cbW, 0);
-  grad.addColorStop(0.0, COLOR_GREEN);
-  grad.addColorStop(TH_FLAT / MAX_SPREAD, COLOR_GREEN);
-  grad.addColorStop(TH_YEL / MAX_SPREAD, COLOR_YELLOW);
-  grad.addColorStop(1.0, COLOR_RED);
+  grad.addColorStop(0.0, pal.lowHex);
+  grad.addColorStop(TH_FLAT / MAX_SPREAD, pal.lowHex);
+  grad.addColorStop(TH_YEL / MAX_SPREAD, pal.medHex);
+  grad.addColorStop(1.0, pal.highHex);
 
   ctx.fillStyle = grad;
   ctx.fillRect(cbX, cbY, cbW, cbH);
   ctx.strokeStyle = "#475569";
   ctx.lineWidth = 1.2;
   ctx.strokeRect(cbX, cbY, cbW, cbH);
+
+  // Vertical cutoff lines across the colorbar separating Low / Medium / High
+  [TH_FLAT, TH_YEL].forEach(cutVal => {
+    if (cutVal > 0 && cutVal < MAX_SPREAD) {
+      const cxCut = cbX + cbW * (cutVal / MAX_SPREAD);
+      ctx.strokeStyle = "#020617";
+      ctx.lineWidth = 3.0;
+      ctx.beginPath();
+      ctx.moveTo(cxCut, cbY);
+      ctx.lineTo(cxCut, cbY + cbH);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#f8fafc";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(cxCut, cbY + 1);
+      ctx.lineTo(cxCut, cbY + cbH - 1);
+      ctx.stroke();
+    }
+  });
 
   // Deduplicate & space-guard ticks cleanly across arbitrary scenario scales
   const rawTicks = [0, TH_FLAT, TH_YEL, TUKEY_HI, MAX_SPREAD]
@@ -1142,15 +1140,15 @@ function getRadarOverlay() {
     } else {
       const prev = cbTicks[cbTicks.length - 1];
       const gapPx = ((v - prev) / MAX_SPREAD) * cbW;
-      if (isEnd || (gapPx >= 36 && ((MAX_SPREAD - v) / MAX_SPREAD) * cbW >= 36)) {
+      if (isEnd || (gapPx >= 46 && ((MAX_SPREAD - v) / MAX_SPREAD) * cbW >= 68)) {
         cbTicks.push(v);
       }
     }
   });
   if (cbTicks[cbTicks.length - 1] !== MAX_SPREAD) cbTicks.push(MAX_SPREAD);
 
-  ctx.font = "bold 13px Consolas, monospace";
-  ctx.fillStyle = "#cbd5e1";
+  ctx.font = "bold 15.5px Consolas, monospace";
+  ctx.fillStyle = "#f1f5f9";
   ctx.textBaseline = "middle";
   cbTicks.forEach(tickVal => {
     const frac = tickVal / MAX_SPREAD;
@@ -1163,24 +1161,33 @@ function getRadarOverlay() {
     ctx.stroke();
     ctx.textAlign = (tickVal === 0) ? "left" : (tickVal === MAX_SPREAD) ? "right" : "center";
     const lbl = (tickVal === MAX_SPREAD) ? `${Number(MAX_SPREAD.toFixed(1))}+ dB` : `${Number(tickVal.toFixed(1))}`;
-    ctx.fillText(lbl, tx, cbY + cbH + 14);
+    ctx.fillText(lbl, tx, cbY + cbH + 17);
   });
 
-  // Qualitative Zone Captions (dynamically reflecting active IQR scale)
-  ctx.font = "12.5px Consolas, monospace";
+  // Qualitative Zone Captions (consistent Low / Medium / High tiers with collision clamping)
+  ctx.font = "bold 14.5px Consolas, monospace";
   ctx.textBaseline = "middle";
-  ctx.fillStyle = COLOR_GREEN;
+  const capY = cbY + cbH + 39;
+  const lowTxt = `Low (<${TH_FLAT.toFixed(1)})`;
+  const medTxt = `Medium (${TH_FLAT.toFixed(1)}-${TH_YEL.toFixed(1)})`;
+  const highTxt = `High (>${TH_YEL.toFixed(1)} dB)`;
+
+  ctx.fillStyle = pal.lowTextHex;
   ctx.textAlign = "left";
-  ctx.fillText(`Steady (<${TH_FLAT.toFixed(1)})`, cbX, cbY + cbH + 31);
-  const modCenterPx = cbW * ((TH_FLAT + TH_YEL) / (2 * MAX_SPREAD));
-  if (modCenterPx >= 115 && (cbW - modCenterPx) >= 135) {
-    ctx.fillStyle = COLOR_YELLOW;
-    ctx.textAlign = "center";
-    ctx.fillText("Moderate (IQR)", cbX + modCenterPx, cbY + cbH + 31);
-  }
-  ctx.fillStyle = "#f87171";
+  ctx.fillText(lowTxt, cbX, capY);
+
+  ctx.fillStyle = pal.highCapHex;
   ctx.textAlign = "right";
-  ctx.fillText(`Volatile (>${TH_YEL.toFixed(1)} dB)`, cbX + cbW, cbY + cbH + 31);
+  ctx.fillText(highTxt, cbX + cbW, capY);
+
+  const lowEnd = cbX + ctx.measureText(lowTxt).width;
+  const highStart = (cbX + cbW) - ctx.measureText(highTxt).width;
+  const medHalf = ctx.measureText(medTxt).width / 2;
+  const idealMedX = cbX + cbW * ((TH_FLAT + TH_YEL) / (2 * MAX_SPREAD));
+  const clampedMedX = Math.max(lowEnd + medHalf + 14, Math.min(highStart - medHalf - 14, idealMedX));
+  ctx.fillStyle = pal.medTextHex;
+  ctx.textAlign = "center";
+  ctx.fillText(medTxt, clampedMedX, capY);
 
   radarOverlayCanvas = ov;
   return ov;
@@ -1267,15 +1274,15 @@ function drawRadar() {
     const capY = cy + capPx * Math.sin(currentTh);
 
     const txt = ` ${currentR.toFixed(1)} kyd `;
-    ctx.font = "bold 10px Consolas, monospace";
+    ctx.font = "bold 11.5px Consolas, monospace";
     const tw = ctx.measureText(txt).width;
 
     ctx.fillStyle = "rgba(4, 8, 16, 0.92)";
     ctx.beginPath();
     if (ctx.roundRect) {
-      ctx.roundRect(capX - tw / 2 - 4, capY - 9, tw + 8, 18, 3);
+      ctx.roundRect(capX - tw / 2 - 4, capY - 10, tw + 8, 20, 3);
     } else {
-      ctx.rect(capX - tw / 2 - 4, capY - 9, tw + 8, 18);
+      ctx.rect(capX - tw / 2 - 4, capY - 10, tw + 8, 20);
     }
     ctx.fill();
 
@@ -1294,12 +1301,12 @@ function drawRadar() {
     const frac = Math.max(0, Math.min(1.0, spreadVal / MAX_SPREAD));
     const needleX = cbX + cbW * frac;
 
-    const spreadTier = (spreadVal > TH_YEL) ? "Volatile" : (spreadVal > TH_FLAT) ? "Moderate" : "Steady";
+    const spreadTier = (spreadVal > TH_YEL) ? "High" : (spreadVal > TH_FLAT) ? "Medium" : "Low";
     ctx.fillStyle = getSpreadColorCss(spreadVal);
-    ctx.font = "bold 9.5px Consolas, monospace";
+    ctx.font = "bold 15.5px Consolas, monospace";
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
-    ctx.fillText(`${spreadVal.toFixed(1)} dB (${spreadTier})`, cbX + cbW, (RADAR_CB_Y - 17) * sy);
+    ctx.fillText(`${spreadVal.toFixed(1)} dB (${spreadTier})`, cbX + cbW, (RADAR_CB_Y - 19) * sy);
 
     ctx.fillStyle = "#000000";
     ctx.strokeStyle = "#ffffff";
@@ -1319,6 +1326,85 @@ function drawRadar() {
   }
 }
 
+// COMPUTE EARLIEST RANGE WHERE ANY MONTE CARLO CURVE CROSSES ABOVE FOM (WORST CASE)
+function getWorstCaseFomRange(depthData, FOM) {
+  if (depthData._worst_kyd !== undefined && depthData._worst_fom === FOM) {
+    return depthData._worst_kyd;
+  }
+  const curves = getMcCurves(depthData);
+  const rKyd = RANGE_KYD;
+  let earliest = Infinity;
+  let hasNeverDetect = false;
+
+  for (let mi = 0; mi < curves.length; mi++) {
+    const c = curves[mi];
+    let everUnder = false;
+    let firstUp = null;
+    for (let k = 0; k < rKyd.length; k++) {
+      if (c[k] <= FOM) everUnder = true;
+      if (k < rKyd.length - 1 && c[k] <= FOM && c[k + 1] > FOM) {
+        const denom = c[k + 1] - c[k];
+        const frac = (denom !== 0) ? (FOM - c[k]) / denom : 0;
+        firstUp = rKyd[k] + frac * (rKyd[k + 1] - rKyd[k]);
+        break;
+      }
+    }
+    if (!everUnder) {
+      hasNeverDetect = true;
+      break;
+    }
+    if (firstUp !== null && firstUp < earliest) {
+      earliest = firstUp;
+    }
+  }
+
+  const res = hasNeverDetect ? 0.0 : (Number.isFinite(earliest) ? earliest : null);
+  depthData._worst_kyd = res;
+  depthData._worst_fom = FOM;
+  return res;
+}
+
+// DRAW SHARED VERTICAL FOM CROSSING LINES (WORST-CASE ANY LINE + MEAN CUTOFF)
+function drawFomCrossingLines(ctx, toX, ml, pw, mt, ph, R_worst, R_nom) {
+  const meanX = toX(R_nom);
+  const hasWorst = (R_worst !== null && Number.isFinite(R_worst));
+  const worstX = hasWorst ? toX(R_worst) : null;
+  const closeLabels = hasWorst && (Math.abs(meanX - worstX) < 135);
+
+  const drawCallout = (xPx, text, color, yTop, dash) => {
+    ctx.save();
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = color;
+    ctx.setLineDash(dash);
+    ctx.beginPath();
+    ctx.moveTo(xPx, mt);
+    ctx.lineTo(xPx, mt + ph);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.font = "bold 11px Consolas, monospace";
+    const tw = ctx.measureText(text).width;
+    let tx = xPx;
+    let align = "center";
+    if (xPx - tw / 2 < ml + 4) {
+      tx = Math.max(ml + 4, xPx + 4);
+      align = "left";
+    } else if (xPx + tw / 2 > ml + pw - 4) {
+      tx = Math.min(ml + pw - 4, xPx - 4);
+      align = "right";
+    }
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, tx, yTop);
+  };
+
+  if (hasWorst) {
+    drawCallout(worstX, `Worst Case: ${R_worst.toFixed(1)} kyd`, isGrayscale ? "#D4D4D4" : "#f59e0b", closeLabels ? 10 : 14, [5, 3]);
+  }
+  drawCallout(meanX, `Mean Cutoff: ${R_nom.toFixed(1)} kyd`, "#e2e8f0", closeLabels ? 24 : 14, [2, 3]);
+}
+
 // DRAW 1D TRANSMISSION LOSS PLOT
 function drawTLPlot() {
   const canvas = document.getElementById('tlCanvas');
@@ -1326,8 +1412,8 @@ function drawTLPlot() {
   const depthData = DEPTH_LIST[activeDepthIdx];
   const FOM = SONAR_FOM;
 
-  // Chart Margins
-  const ml = 45, mr = 20, mt = 18, mb = 28;
+  // Chart Margins (mt = 36 leaves clean header strip above graph for Worst Case & Mean Cutoff labels)
+  const ml = 50, mr = 20, mt = 36, mb = 34;
   const pw = width - ml - mr;
   const ph = height - mt - mb;
 
@@ -1348,25 +1434,27 @@ function drawTLPlot() {
   for (let r = 0; r <= 40; r += 10) {
     const gx = toX(r);
     ctx.beginPath(); ctx.moveTo(gx, mt); ctx.lineTo(gx, mt + ph); ctx.stroke();
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "9px Consolas, monospace";
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "11px Consolas, monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
     ctx.fillText(`${r}`, gx, mt + ph + 5);
   }
-  ctx.fillText("Range (kyd)", ml + pw / 2, mt + ph + 16);
+  ctx.fillStyle = "#e2e8f0";
+  ctx.fillText("Range (kyd)", ml + pw / 2, mt + ph + 19);
 
   for (let tl = 60; tl <= 120; tl += 20) {
     const gy = toY(tl);
     ctx.beginPath(); ctx.moveTo(ml, gy); ctx.lineTo(ml + pw, gy); ctx.stroke();
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "9px Consolas, monospace";
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "11px Consolas, monospace";
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
-    ctx.fillText(`${tl}`, ml - 6, gy);
+    ctx.fillText(`${tl}`, ml - 7, gy);
   }
+  ctx.fillStyle = "#e2e8f0";
   ctx.save();
-  ctx.translate(12, mt + ph / 2);
+  ctx.translate(14, mt + ph / 2);
   ctx.rotate(-Math.PI / 2);
   ctx.fillText("TL (dB)", 0, 0);
   ctx.restore();
@@ -1386,9 +1474,9 @@ function drawTLPlot() {
     ctx.stroke();
   });
 
-  // Mean TL Curve in Cyan
+  // Mean TL Curve
   ctx.lineWidth = 2.4;
-  ctx.strokeStyle = "#14d9d9";
+  ctx.strokeStyle = isGrayscale ? "#E5E5E5" : "#14d9d9";
   ctx.beginPath();
   for (let k = 0; k < rKyd.length; k++) {
     const px = toX(rKyd[k]);
@@ -1411,29 +1499,17 @@ function drawTLPlot() {
   ctx.restore();
 
   ctx.fillStyle = "#cbd5e1";
-  ctx.font = "bold 9px Consolas, monospace";
+  ctx.font = "bold 11px Consolas, monospace";
   ctx.textAlign = "left";
-  ctx.fillText("Detection Limit (FOM)", ml + 6, fomY - 5);
+  ctx.fillText("Detection Limit (FOM)", ml + 6, fomY - 6);
 
-  // Max Detection Range Dotted Line at R_nom
+  // Worst-Case (any MC curve) + Mean FOM Cutoff Vertical Lines
   const R_nom = depthData.R_nom_kyd;
-  const cutoffX = toX(R_nom);
-  ctx.save();
-  ctx.lineWidth = 1.5;
-  ctx.strokeStyle = "#94a3b8";
-  ctx.setLineDash([2, 3]);
-  ctx.beginPath();
-  ctx.moveTo(cutoffX, mt);
-  ctx.lineTo(cutoffX, mt + ph);
-  ctx.stroke();
-  ctx.restore();
-
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = "bold 9px Consolas, monospace";
-  ctx.textAlign = "center";
-  ctx.fillText(`Max Range: ${R_nom.toFixed(1)} kyd`, cutoffX, mt + 8);
+  const R_worst = getWorstCaseFomRange(depthData, FOM);
+  drawFomCrossingLines(ctx, toX, ml, pw, mt, ph, R_worst, R_nom);
 
   // Cutoff Star at (R_nom, FOM)
+  const cutoffX = toX(R_nom);
   ctx.fillStyle = "#e2e8f0";
   ctx.strokeStyle = "#000000";
   ctx.lineWidth = 1.2;
@@ -1458,8 +1534,8 @@ function drawPdPlot() {
   const { ctx, width, height } = setupCanvas(canvas);
   const depthData = DEPTH_LIST[activeDepthIdx];
 
-  // Chart Margins
-  const ml = 45, mr = 20, mt = 16, mb = 28;
+  // Chart Margins (mt = 36 leaves clean header strip above graph for Worst Case & Mean Cutoff labels)
+  const ml = 50, mr = 20, mt = 36, mb = 34;
   const pw = width - ml - mr;
   const ph = height - mt - mb;
 
@@ -1479,25 +1555,27 @@ function drawPdPlot() {
   for (let r = 0; r <= 40; r += 10) {
     const gx = toX(r);
     ctx.beginPath(); ctx.moveTo(gx, mt); ctx.lineTo(gx, mt + ph); ctx.stroke();
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "9px Consolas, monospace";
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "11px Consolas, monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
     ctx.fillText(`${r}`, gx, mt + ph + 5);
   }
-  ctx.fillText("Range (kyd)", ml + pw / 2, mt + ph + 16);
+  ctx.fillStyle = "#e2e8f0";
+  ctx.fillText("Range (kyd)", ml + pw / 2, mt + ph + 19);
 
   for (let pd = 0; pd <= 100; pd += 25) {
     const gy = toY(pd);
     ctx.beginPath(); ctx.moveTo(ml, gy); ctx.lineTo(ml + pw, gy); ctx.stroke();
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "9px Consolas, monospace";
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "11px Consolas, monospace";
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
-    ctx.fillText(`${pd}%`, ml - 6, gy);
+    ctx.fillText(`${pd}%`, ml - 7, gy);
   }
+  ctx.fillStyle = "#e2e8f0";
   ctx.save();
-  ctx.translate(12, mt + ph / 2);
+  ctx.translate(14, mt + ph / 2);
   ctx.rotate(-Math.PI / 2);
   ctx.fillText("Pd (%)", 0, 0);
   ctx.restore();
@@ -1521,40 +1599,10 @@ function drawPdPlot() {
   ctx.strokeStyle = "#cbd5e1";
   ctx.stroke();
 
-  // 50% Threshold Line
-  const y50 = toY(50);
-  ctx.save();
-  ctx.lineWidth = 1.2;
-  ctx.strokeStyle = "#94a3b8";
-  ctx.setLineDash([4, 4]);
-  ctx.beginPath();
-  ctx.moveTo(ml, y50);
-  ctx.lineTo(ml + pw, y50);
-  ctx.stroke();
-  ctx.restore();
-
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = "9px Consolas, monospace";
-  ctx.textAlign = "left";
-  ctx.fillText("50% Threshold", ml + 6, y50 - 4);
-
-  // Cutoff Dotted Line at R_nom
+  // Worst-Case (any MC curve) + Mean FOM Cutoff Vertical Lines
   const R_nom = depthData.R_nom_kyd;
-  const cutoffX = toX(R_nom);
-  ctx.save();
-  ctx.lineWidth = 1.4;
-  ctx.strokeStyle = "#94a3b8";
-  ctx.setLineDash([2, 3]);
-  ctx.beginPath();
-  ctx.moveTo(cutoffX, mt);
-  ctx.lineTo(cutoffX, mt + ph);
-  ctx.stroke();
-  ctx.restore();
-
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = "bold 9px Consolas, monospace";
-  ctx.textAlign = "center";
-  ctx.fillText(`Max Range: ${R_nom.toFixed(1)} kyd`, cutoffX, mt + 8);
+  const R_worst = getWorstCaseFomRange(depthData, SONAR_FOM);
+  drawFomCrossingLines(ctx, toX, ml, pw, mt, ph, R_worst, R_nom);
 
   // Active Interactive Highlight Cursor Line
   const currentR = isPinned ? pinnedRange : hoveredRange;
@@ -1614,54 +1662,50 @@ function updateInspector() {
   const statRgb = getSpreadColor(rSpread);
   const statColor = `rgb(${statRgb[0]}, ${statRgb[1]}, ${statRgb[2]})`;
 
-  let relStatus = "";
-  if (rSpread > TUKEY_HI) {
-    relStatus = "HIGH VOLATILITY (RED)";
-  } else if (rSpread > TH_YEL) {
-    relStatus = "ELEVATED VOLATILITY (AMBER)";
+  let spreadTierLabel = "LOW";
+  if (rSpread > TH_YEL) {
+    spreadTierLabel = "HIGH";
   } else if (rSpread > TH_FLAT) {
-    relStatus = "MODERATE FADING (YELLOW)";
-  } else {
-    relStatus = "HIGH CONFIDENCE (GREEN)";
+    spreadTierLabel = "MEDIUM";
   }
 
   const R_nom = depthData.R_nom_kyd;
   let oceanCause = "";
   if (Math.abs(currentR - R_nom) <= 1.8 * KM_TO_KYD) {
     if (rSpread >= TH_FLAT) {
-      oceanCause = `Range Boundary: Max detection range (~${R_nom.toFixed(1)} kyd) shifts with wave heave (${heavePct}% correlation)`;
+      oceanCause = `Near Detection Limit (~${R_nom.toFixed(1)} kyd): Internal waves shift where signal drops below FOM (${heavePct}% wave-driven)`;
     } else {
-      oceanCause = `Clear Detection Boundary: Clean signal drop-off near ${R_nom.toFixed(1)} kyd with low spread`;
+      oceanCause = `Near Detection Limit (~${R_nom.toFixed(1)} kyd): Clean signal drop-off with low variation across runs`;
     }
   } else if (currentR < R_nom) {
     if (rSpread >= TH_YEL) {
       if (curHeave >= 0.45) {
-        oceanCause = `Thermocline Heave: Internal waves drive ${heavePct}% of variance, shifting surface duct across target`;
+        oceanCause = `High Wave Impact: Internal waves move the thermocline across this depth (${heavePct}% of spread)`;
       } else if (curBulk >= 0.45) {
-        oceanCause = `Thermal Stratification: Bulk water warming/cooling shifts water sound speeds (${Math.round(curBulk*curBulk*100)}% correlation)`;
+        oceanCause = `Water Speed Shift: Overall temperature/salinity shifts change sound speed (${Math.round(curBulk*curBulk*100)}% of spread)`;
       } else {
-        oceanCause = `Multipath Interference: Phase cancellation between surface bounce and direct path`;
+        oceanCause = `Multipath Interference: Surface-bounce and direct sound paths cancel at this range`;
       }
     } else if (rSpread >= TH_FLAT) {
       if (curHeave >= 0.35) {
-        oceanCause = `Internal Wave Wobble: Heave shifts sound paths, causing +/-${(rSpread/2).toFixed(1)} dB fading (${heavePct}% correlation)`;
+        oceanCause = `Moderate Wave Effect: Internal waves shift sound paths somewhat (${heavePct}% of spread)`;
       } else {
-        oceanCause = `Mixed-Layer Leakage: Sound intermittently escapes the upper duct into the thermocline`;
+        oceanCause = `Mixed-Layer Leakage: Some sound leaks out of the upper layer into deeper water`;
       }
     } else {
       if (depthM >= 200) {
-        oceanCause = `Deep Channel Stability: Target depth (${depthFt}) lies below surface waves (${heavePct}% wave correlation)`;
+        oceanCause = `Deep Target (${depthFt}): Below surface waves, so signal loss stays consistent`;
       } else {
-        oceanCause = `Direct Sound Path: Steady propagation with minimal wave scattering`;
+        oceanCause = `Consistent Path: Minimal wave disturbance, giving low variation across runs`;
       }
     }
   } else {
     if (rSpread >= TH_YEL) {
-      oceanCause = `Shadow Zone Variability: Weak diffracted energy fluctuates beyond max range (${heavePct}% wave-driven)`;
+      oceanCause = `Weak Signal Beyond Cutoff: Faint refracted sound fluctuates strongly with waves (${heavePct}% wave-driven)`;
     } else if (rSpread >= TH_FLAT) {
-      oceanCause = `Acoustic Shadow Leakage: Faint bottom-reflected energy past expected detection range`;
+      oceanCause = `Weak Signal Beyond Cutoff: Faint bottom-bounce energy varies somewhat across runs`;
     } else {
-      oceanCause = `Out of Range (Acoustic Shadow): Signal lost below ocean noise across all runs`;
+      oceanCause = `Out of Range (Shadow Zone): Signal stays below ocean noise in all runs`;
     }
   }
 
@@ -1676,29 +1720,20 @@ function updateInspector() {
     `[${isPinned ? 'LOCKED PIN' : 'CURSOR'}: ${currentR.toFixed(1)} kyd]  |  P_d = ${pDet}% (${marginStr})  |  Seafloor: ${bottomFt}`;
 
   document.getElementById('inspLine2').innerHTML =
-    `RELIABILITY : <span class="stat-badge" id="inspStatus" style="color: ${statColor};">${relStatus}</span> &nbsp;|&nbsp; Acoustic Spread: &Delta;TL = ${rSpread.toFixed(1)} dB (&plusmn;${(rSpread/2).toFixed(1)} dB)`;
+    `SPREAD TIER : <span class="stat-badge" id="inspStatus" style="color: ${statColor};">${spreadTierLabel}</span> &nbsp;|&nbsp; TL Spread (Max &minus; Min): ${rSpread.toFixed(1)} dB`;
 
   document.getElementById('inspLine3').textContent = `OCEAN CAUSE : ${oceanCause}`;
 
-  // Update Titles, Slider Readout & Target-Depth Max Range
+  // Update Slider Readout
   document.getElementById('depthReadout').textContent = depthFt;
-  document.getElementById('depthMaxRangePill').textContent =
-    `Max Range: ${R_nom.toFixed(1)} kyd (\u00B1${depthData.spread_kyd.toFixed(1)})`;
-  document.getElementById('tlDepthSpan').textContent = depthFt;
-  document.getElementById('pdDepthSpan').textContent = depthFt;
 
-  // Update Pin Badge
-  const pinBadge = document.getElementById('pinStatusBadge');
+  // Update Lock Pin Button
   const lockBtn = document.getElementById('btnLockToggle');
   if (isPinned) {
-    pinBadge.textContent = `[PINNED AT ${pinnedRange.toFixed(1)} KYD - CLICK TO UNLOCK]`;
-    pinBadge.classList.add('pinned');
     lockBtn.textContent = 'Unlock Pin';
     lockBtn.style.borderColor = COLOR_YELLOW;
     lockBtn.style.color = COLOR_YELLOW;
   } else {
-    pinBadge.textContent = '[LIVE HOVER MODE]';
-    pinBadge.classList.remove('pinned');
     lockBtn.textContent = 'Lock Pin';
     lockBtn.style.borderColor = '';
     lockBtn.style.color = '';
@@ -1809,9 +1844,15 @@ function attachChartHover(canvasId) {
 attachChartHover('tlCanvas');
 attachChartHover('pdCanvas');
 
-// TARGET DEPTH SLIDER + PRESET BUTTONS INITIALIZATION
+// TARGET & SONAR DEPTH SLIDERS + PRESET BUTTONS INITIALIZATION
 const depthSlider = document.getElementById('depthSlider');
 const depthButtonRow = document.getElementById('depthButtonRow');
+const sensorSlider = document.getElementById('sensorSlider');
+if (sensorSlider) {
+  sensorSlider.addEventListener('input', (e) => {
+    switchScenario(parseInt(e.target.value, 10));
+  });
+}
 let presetButtons = [];
 
 function syncDepthControls() {
@@ -1840,34 +1881,48 @@ function switchScenario(newScenarioIdx) {
 }
 
 function initDepthControls() {
-  document.getElementById('headerSubtitle').textContent =
-    `${OCEAN_LOCATION.toUpperCase()} \u2022 ${SONAR_FREQ_KHZ} kHz SONAR \u2022 ${SIM_DATA.N_mc || 20}-RUN MONTE CARLO ENSEMBLE`;
-
-  // Populate Header Sonar Equation Badge (Single authoritative FOM location)
+  // Populate Header FOM Badge
   document.getElementById('fomBadgeVal').textContent = `${SONAR_FOM} dB`;
-  document.getElementById('slBadgeVal').textContent = `${SONAR_SL}`;
-  document.getElementById('diBadgeVal').textContent = `${SONAR_DI}`;
-  document.getElementById('nlBadgeVal').textContent = `${SONAR_NL}`;
-  document.getElementById('dtBadgeVal').textContent = `${SONAR_DT}`;
 
   // Populate Ocean Environment, Bathymetry & Platform Telemetry Card
-  document.getElementById('metaLocation').textContent = OCEAN_LOCATION;
+  document.getElementById('metaLocation').textContent =
+    `${OCEAN_LOCATION.replace(/\s+Ocean$/i, '')} \u2022 BELLHOP`;
   document.getElementById('metaOceanDepth').textContent =
     `${formatDepthFt(OCEAN_DEPTH_MIN_M)} \u2013 ${formatDepthFt(OCEAN_DEPTH_MAX_M)}`;
-  document.getElementById('metaReceiverDepth').textContent =
-    `${RECEIVER_DEPTH_FT} (${Math.round(RECEIVER_DEPTH_M)} m Fixed)`;
+  document.getElementById('metaFreqSsp').textContent =
+    `${SONAR_FREQ_KHZ} kHz \u2022 ${Math.round(SSP_SURF_SPEED).toLocaleString('en-US')} m/s`;
   document.getElementById('metaThermocline').textContent =
     `${formatDepthFt(THERMOCLINE_M)} (${Math.round(THERMOCLINE_M)} m)`;
 
   const sensorWrap = document.getElementById('sensorSwitchWrap');
   const sensorRow = document.getElementById('sensorSwitchRow');
+  const sensorTicks = document.getElementById('sensorSliderTicks');
   if (sensorRow) {
     sensorRow.innerHTML = '';
+    if (sensorTicks) sensorTicks.innerHTML = '';
     if (SCENARIO_LIST.length > 1) {
       if (sensorWrap) sensorWrap.style.display = 'flex';
+      const minRxFt = SCENARIO_LIST[0]._rx_ft;
+      const maxRxFt = SCENARIO_LIST[SCENARIO_LIST.length - 1]._rx_ft;
+      document.getElementById('sensorPanelLabel').textContent =
+        `SONAR DEPTH (${minRxFt} \u2013 ${maxRxFt}):`;
+      document.getElementById('sensorReadout').textContent = RECEIVER_DEPTH_FT;
+      document.getElementById('sensorMinLbl').textContent = minRxFt;
+      document.getElementById('sensorMaxLbl').textContent = maxRxFt;
+      if (sensorSlider) {
+        sensorSlider.min = '0';
+        sensorSlider.max = String(SCENARIO_LIST.length - 1);
+        sensorSlider.step = '1';
+        sensorSlider.value = String(activeScenarioIdx);
+      }
       SCENARIO_LIST.forEach((sc, sIdx) => {
+        if (sensorTicks) {
+          const opt = document.createElement('option');
+          opt.value = String(sIdx);
+          sensorTicks.appendChild(opt);
+        }
         const btn = document.createElement('button');
-        btn.className = 'sensor-btn' + (sIdx === activeScenarioIdx ? ' active' : '');
+        btn.className = 'depth-btn' + (sIdx === activeScenarioIdx ? ' active' : '');
         btn.textContent = sc._label;
         btn.title = `Switch fixed sonar depth to ${sc._label}`;
         btn.addEventListener('click', () => switchScenario(sIdx));
@@ -1938,6 +1993,7 @@ function getTermDefs() {
 }
 
 const glossaryBackdrop = document.getElementById('glossaryBackdrop');
+const guideBackdrop = document.getElementById('guideBackdrop');
 
 function populateGlossaryModal() {
   document.getElementById('glossaryEquation').innerHTML =
@@ -1955,16 +2011,36 @@ function populateGlossaryModal() {
   ).join('');
 }
 
-function toggleGlossary(openState) {
-  const next = (typeof openState === 'boolean') ? openState : !glossaryBackdrop.classList.contains('open');
-  glossaryBackdrop.classList.toggle('open', next);
-  glossaryBackdrop.setAttribute('aria-hidden', next ? 'false' : 'true');
+function toggleModal(backdrop, openState) {
+  const next = (typeof openState === 'boolean') ? openState : !backdrop.classList.contains('open');
+  backdrop.classList.toggle('open', next);
+  backdrop.setAttribute('aria-hidden', next ? 'false' : 'true');
 }
 
-document.getElementById('btnGlossary').addEventListener('click', () => toggleGlossary(true));
+function toggleGlossary(openState) { toggleModal(glossaryBackdrop, openState); }
+function toggleGuide(openState) { toggleModal(guideBackdrop, openState); }
+
+document.getElementById('btnGlossary').addEventListener('click', () => { toggleGuide(false); toggleGlossary(true); });
 document.getElementById('btnCloseGlossary').addEventListener('click', () => toggleGlossary(false));
 glossaryBackdrop.addEventListener('click', (e) => {
   if (e.target === glossaryBackdrop) toggleGlossary(false);
+});
+
+document.getElementById('btnGrayscale').addEventListener('click', () => {
+  isGrayscale = !isGrayscale;
+  document.body.classList.toggle('grayscale-mode', isGrayscale);
+  const btn = document.getElementById('btnGrayscale');
+  btn.textContent = isGrayscale ? 'Color' : 'Grayscale';
+  btn.classList.toggle('active', isGrayscale);
+  radarOverlayCanvas = null;
+  lastFieldDepthIdx = -1;
+  renderAll();
+});
+
+document.getElementById('btnGuide').addEventListener('click', () => { toggleGlossary(false); toggleGuide(true); });
+document.getElementById('btnCloseGuide').addEventListener('click', () => toggleGuide(false));
+guideBackdrop.addEventListener('click', (e) => {
+  if (e.target === guideBackdrop) toggleGuide(false);
 });
 
 // LOCK PIN BUTTON
@@ -1984,9 +2060,10 @@ document.getElementById('btnLockToggle').addEventListener('click', () => {
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     toggleGlossary(false);
+    toggleGuide(false);
     return;
   }
-  if (glossaryBackdrop.classList.contains('open')) return;
+  if (glossaryBackdrop.classList.contains('open') || guideBackdrop.classList.contains('open')) return;
   if (e.key === ' ' || e.code === 'Space') {
     if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
     e.preventDefault();
