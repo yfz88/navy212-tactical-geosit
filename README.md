@@ -54,14 +54,14 @@ flowchart LR
 ### Stage 1: Monte Carlo (`run_monte_carlo.m`)
 * Runs `20` realizations with `1,500` beams out to `40 km` (`43.7 kyd`) and `300` depth cells.
 * Decimates redundant surface mixed-layer points (`Test1` / `Test3` / `Test4`) to speed up runs.
-* Applies Mode-1 internal-wave heave ($\Delta z_{\text{max}} \sim \mathcal{N}(0, 8\text{ m})$, $z_{\text{core}} = 200\text{ m}$) plus bulk sound speed shift ($\Delta c \sim \mathcal{N}(0, 0.2\text{ m/s})$).
+* Applies Mode-1 internal-wave heave (`Δz_max ~ N(0, 8 m)`, `z_core = 200 m`) plus bulk sound speed shift (`Δc ~ N(0, 0.2 m/s)`).
 
 ### Stage 2: Color Scale (`compute_ensemble_stats.m`)
 * Interpolates across interior shadow-zone `Inf` points so `mean_TL` stays smooth.
 * Sets spread thresholds across all 100 target depths (`33–3,306 ft`):
   * **Low (`Q1`, 25th pct):** Steady signal.
   * **Medium (`Q1`–`Q3`, middle 50%):** Moderate spread.
-  * **High (`> Q3`, capped at `p99`):** Unstable spread; Tukey whisker ($Q_3 + 1.5 \cdot \text{IQR}$) flags outliers.
+  * **High (`> Q3`, capped at `p99`):** Unstable spread; Tukey whisker (`Q3 + 1.5 × IQR`) flags outliers.
 
 ### Stage 3: Web Console (`GeoSit_Tactical_Console.html`)
 * **Top Bar:** `FOM` badge, `Grayscale` / `Color` toggle, `? Console Guide` (with shortcuts), `? Terms` glossary, and `Lock Pin`.
